@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meow Pizza 🐾 - ร้านพิซซ่าของคนรักแมว</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #fff9f2; /* สีครีมละมุนๆ สไตล์ทาสแมว */
+            color: #4a3b32;
+            padding-top: 75px; /* หลบแถบ Navbar ด้านบน */
+        }
+
+        /* แถบเมนู (Navbar) */
+        header {
+            background-color: #ff7f50; /* สีส้มคอรัลสดใส */
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 10%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+
+        /* โค้ดควบคุมขนาดโลโก้รูปแมวสีทอง */
+        .site-logo {
+            width: 45px;
+            height: 45px;
+            object-fit: cover;
+            border-radius: 50%;
+            vertical-align: middle;
+            margin-right: 12px;
+            border: 2px solid #ffe4b5;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin: 0 15px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #ffe4b5;
+        }
+
+        .cart-icon {
+            background-color: #ffe4b5;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            color: #d35400;
+            transition: 0.3s;
+        }
+
+        .cart-icon:hover {
+            background-color: white;
+            color: #ff7f50;
+        }
+
+        /* หน้าแรก (Hero Section) */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=2070') no-repeat center center/cover;
+            height: 45vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content h2 {
+            font-size: 45px;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            background-color: #ffe4b5;
+            color: #d35400;
+            padding: 12px 30px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 25px;
+            font-size: 18px;
+            transition: 0.3s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .btn:hover {
+            background-color: white;
+            color: #ff7f50;
+        }
+
+        /* ส่วนแสดงเมนูสินค้า */
+        main {
+            padding: 60px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 40px;
+            color: #ff7f50;
+        }
+
+        .pizza-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .pizza-card {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            border: 1px solid #fceade;
+        }
+
+        .pizza-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(255, 127, 80, 0.15);
+        }
+
+        .pizza-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 15px;
+        }
+
+        .pizza-card h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .pizza-card p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 15px;
+            height: 40px;
+            overflow: hidden;
+        }
+
+        .price {
+            font-size: 22px;
+            font-weight: bold;
+            color: #ff7f50;
+            margin-bottom: 15px;
+        }
+
+        .add-to-cart {
+            background-color: #ff7f50;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .add-to-cart:hover {
+            background-color: #e06336;
+        }
+
+        /* แถบตะกร้าสินค้าด้านข้าง (Sidebar) */
+        .cart-sidebar {
+            position: fixed;
+            right: -350px;
+            top: 0;
+            width: 350px;
+            height: 100%;
+            background: white;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+            transition: 0.4s ease;
+            z-index: 2000;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-sidebar.active {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 15px;
+            margin-top: 20px;
+        }
+
+        .close-cart {
+            cursor: pointer;
+            font-size: 20px;
+        }
+
+        #cart-items {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 20px 0;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #f5f5f5;
+            padding-bottom: 10px;
+        }
+
+        .cart-footer {
+            border-top: 2px solid #eee;
+            padding-top: 15px;
+        }
+
+        .checkout-btn {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 14px;
+            width: 100%;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .checkout-btn:hover {
+            background-color: #45a049;
+        }
+
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="meow-logo.jpg" alt="Meow Pizza Logo" class="site-logo">Meow Pizza
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#home">หน้าแรก</a></li>
+                <li><a href="#menu">เมนูทั้งหมด</a></li>
+                <li><a href="#contact">ติดต่อเรา</a></li>
+            </ul>
+        </nav>
+        <div class="cart-icon" onclick="toggleCart()">
+            🛒 ตะกร้าสินค้า (<span id="cart-count">0</span>)
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h2>Meow Pizza เหมียวอร่อย ฟินทุกคำ!</h2>
+            <p>พิซซ่าสูตรเด็ดที่ทาสแมวต้องลอง ชีสเยิ้มเครื่องแน่น อร่อยจนต้องร้องเหมียว</p>
+            <a href="#menu" class="btn">ดูเมนูอร่อยกดสั่งเลย</a>
+        </div>
+    </section>
+
+    <main id="menu">
+        <h2 class="section-title">🐱 เมนูแสนอร่อยของเจ้าเหมียว</h2>
+        <div class="pizza-container">
+            
+            <div class="pizza-card">
+                <img src="https://images.unsplash.com/photo-1628840042765-356cda07504e?q=80&w=500" alt="พิซซ่า เปปเปอโรนี" class="pizza-img">
+                <h3>พิซซ่า เปปเปอโรนี</h3>
+                <p>คลาสสิกพิซซ่าหน้าเปปเปอโรนีเนื้อแน่นและมอสซาเรลล่าชีสเยิ้มๆ</p>
+                <div class="price">299 บาท</div>
+                <button class="add-to-cart" onclick="addToCart('พิซซ่า เปปเปอโรนี', 299)">สั่งซื้อ</button>
+            </div>
+
+            <div class="pizza-card">
+                <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=500" alt="พิซซ่า ฮาวายเอี้ยน" class="pizza-img">
+                <h3>พิซซ่า ฮาวายเอี้ยน</h3>
+                <p>หน้ายอดฮิตตลอดกาล แฮม แบคอน และสับปะรดรสชาติหวานอมเปรี้ยว</p>
+                <div class="price">329 บาท</div>
+                <button class="add-to-cart" onclick="addToCart('พิซซ่า ฮาวายเอี้ยน', 329)">สั่งซื้อ</button>
+            </div>
+
+            <div class="pizza-card">
+                <img src="https://images.unsplash.com/photo-1573821663912-569905455b1c?q=80&w=500" alt="พิซซ่า ซุปเปอร์ชีส" class="pizza-img">
+                <h3>พิซซ่า ซุปเปอร์ชีส</h3>
+                <p>สำหรับคนรักชีส จัดเต็มด้วยชีส 4 ชนิด หอมมันเข้มข้นสะใจ</p>
+                <div class="price">349 บาท</div>
+                <button class="add-to-cart" onclick="addToCart('พิซซ่า ซุปเปอร์ชีส', 349)">สั่งซื้อ</button>
+            </div>
+
+            <div class="pizza-card">
+                <img src="https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?q=80&w=500" alt="พิซซ่า ซีฟู้ดต้มยำ" class="pizza-img">
+                <h3>พิซซ่า ซีฟู้ดต้มยำ</h3>
+                <p>จัดเต็มกุ้ง ปลาหมึก เนื้อปู อร่อยแซ่บถึงใจสไตล์ต้มยำไทยยอดฮิต</p>
+                <div class="price">399 บาท</div>
+                <button class="add-to-cart" onclick="addToCart('พิซซ่า ซีฟู้ดต้มยำ', 399)">สั่งซื้อ</button>
+            </div>
+
+            <div class="pizza-card">
+                <img src="https://images.unsplash.com/photo-1567620832903-9fc6debc209f?q=80&w=500" alt="ไก่นิวออร์ลีนส์" class="pizza-img">
+                <h3>ไก่นิวออร์ลีนส์ (5 ชิ้น)</h3>
+                <p>ปีกไก่อบซอสนิวออร์ลีนส์รสเข้มข้น เนื้อนุ่มฉ่ำรสชาติเข้าเนื้อทานเพลิน</p>
+                <div class="price">129 บาท</div>
+                <button class="add-to-cart" onclick="addToCart('ไก่นิวออร์ลีนส์', 129)">สั่งซื้อ</button>
+            </div>
+
+            <div class="pizza-card">
+                <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?q=80&w=500" alt="ชานมไข่มุก" class="pizza-img">
+                <h3>ชานมไข่มุกพ่นไฟ</h3>
+                <p>เครื่องดื่มดับกระหาย ชานมหอมหวานพร้อมไข่มุกเคี้ยวหนึบหนับสุดฟิน</p>
+                <div class="price">65 บาท</div>
+                <button class="add-to-cart" onclick="addToCart('ชานมไข่มุกพ่นไฟ', 65)">สั่งซื้อ</button>
+            </div>
+
+        </div>
+    </main>
+
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3>🛒 รายการที่สั่งซื้อ</h3>
+            <span class="close-cart" onclick="toggleCart()">❌ ปิด</span>
+        </div>
+        <div id="cart-items">
+            <p style="text-align:center; color:#888;">ไม่มีสินค้าในตะกร้า</p>
+        </div>
+        <div class="cart-footer">
+            <h4>ยอดรวมทั้งหมด: <span id="total-price">0</span> บาท</h4>
+            <button class="checkout-btn" onclick="checkout()">ยืนยันการสั่งซื้อ</button>
+        </div>
+    </div>
+
+    <footer id="contact">
+        <p>© 2026 Meow Pizza Delivery | โทรทาสแมว. 02-MEOW-PIZZA</p>
+    </footer>
+
+    <script>
+        let cart = [];
+        let total = 0;
+
+        function toggleCart() {
+            const cartSidebar = document.getElementById('cart-sidebar');
+            cartSidebar.classList.toggle('active');
+        }
+
+        function addToCart(name, price) {
+            cart.push({ name: name, price: price });
+            updateCartUI();
+            
+            // เมื่อกดปุ่มสั่งซื้อปุ๊บ แถบตะกร้าสินค้าขวามือจะเลื่อนออกมาให้เห็นทันที
+            const cartSidebar = document.getElementById('cart-sidebar');
+            if(!cartSidebar.classList.contains('active')) {
+                cartSidebar.classList.add('active');
+            }
+        }
+
+        function updateCartUI() {
+            document.getElementById('cart-count').innerText = cart.length;
+            const cartItemsContainer = document.getElementById('cart-items');
+            
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<p style="text-align:center; color:#888;">ไม่มีสินค้าในตะกร้า</p>';
+                total = 0;
+                document.getElementById('total-price').innerText = total;
+                return;
+            }
+
+            cartItemsContainer.innerHTML = '';
+            total = 0;
+
+            cart.forEach((item) => {
+                const itemElement = document.createElement('div');
+                itemElement.classList.add('cart-item');
+                itemElement.innerHTML = `
+                    <span>🍕 ${item.name}</span>
+                    <span><strong>${item.price} บ.</strong></span>
+                `;
+                cartItemsContainer.appendChild(itemElement);
+                total += item.price;
+            });
+
+            document.getElementById('total-price').innerText = total;
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert('กรุณาเลือกเมนูลงตะกร้าก่อนสั่งซื้อนะเหมียว! 🐾');
+                return;
+            }
+            alert(`🎉 สั่งซื้อสำเร็จ!\nยอดรวมทั้งหมดของคุณคือ ${total} บาท\nเจ้าเหมียวกำลังคาบพิซซ่าไปส่งให้แล้วรอแป๊บน้าาา! 🐱🛵`);
+            cart = [];
+            updateCartUI();
+            toggleCart();
+        }
+    </script>
+</body>
+</html>
